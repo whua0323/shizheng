@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日时政 · 公务员/事业编备考</title>
+<style>
+  :root {
+    --green: #1b5e20; --green-2: #2e7d32; --green-bg: #e8f5e9;
+    --ink: #2b2b2b; --sub: #8a8a8a; --line: #e6e1d6; --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #ece9e0; color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 0 48px; }
+
+  /* 顶部 */
+  header {
+    background: linear-gradient(150deg, #245d27 0%, #1b5e20 55%, #14431a 100%);
+    color: #fff; padding: 24px 20px 18px; text-align: center;
+  }
+  header .badge {
+    display: inline-block; font-size: 12px; letter-spacing: 2px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+    padding: 2px 12px; border-radius: 999px; margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: "STKaiti", "KaiTi", "华文楷体", "楷体", serif;
+    font-size: 34px; font-weight: 700; letter-spacing: 5px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.25);
+  }
+  header .sub { margin-top: 6px; font-size: 13px; opacity: .9; }
+
+  /* 日期标签条 */
+  .datebar {
+    background: var(--card); border-bottom: 1px solid var(--line);
+    padding: 10px 12px; overflow-x: auto; white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .datebar::-webkit-scrollbar { height: 4px; }
+  .datebar::-webkit-scrollbar-thumb { background: #ccc; border-radius: 2px; }
+  .date-tag {
+    flex: 0 0 auto; display: inline-block; padding: 5px 12px;
+    border-radius: 999px; font-size: 13px; text-decoration: none;
+    color: #555; background: #f3f1ea; border: 1px solid var(--line);
+    transition: all .15s;
+  }
+  .date-tag:hover { background: #e8f5e9; }
+  .date-tag.active {
+    background: var(--green); color: #fff; border-color: var(--green); font-weight: 600;
+  }
+
+  /* 内容区：iframe 展示选中日期 */
+  .frame-box { width: 100%; height: calc(100vh - 210px); min-height: 560px; }
+  iframe { width: 100%; height: 100%; border: none; display: block; background: #ece9e0; }
+
+  .foot {
+    text-align: center; font-size: 12px; color: var(--sub);
+    padding: 16px 16px 24px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">公务员 · 事业编 · 备考</span>
+      <h1>每日时政</h1>
+      <div class="sub">权威媒体要闻 · 考试考点提炼 · 每日更新</div>
+    </header>
+
+    <div class="datebar" id="datebar"><!-- 日期标签由脚本动态渲染 --></div>
+
+    <div class="frame-box">
+      <iframe id="frame" title="时政日报"></iframe>
+    </div>
+
+    <div class="foot">数据来源：新华社 · 人民日报 · 央视新闻联播 · 中国政府网</div>
+  </div>
+
+<script>
+  // 所有日期（由自动化脚本每次生成时写入，倒序）
+  var DATES = ["2026-12-25"];
+
+  var datebar = document.getElementById('datebar');
+  var frame = document.getElementById('frame');
+
+  function renderTags(active) {
+    var html = '';
+    DATES.forEach(function(d) {
+      var cls = (d === active) ? 'date-tag active' : 'date-tag';
+      html += '<a class="' + cls + '" href="#" data-date="' + d + '">' + d.slice(5) + '</a>';
+    });
+    datebar.innerHTML = html;
+    // 绑定点击
+    datebar.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        var d = a.getAttribute('data-date');
+        select(d);
+      });
+    });
+  }
+
+  function select(d) {
+    frame.src = d + '.html';
+    renderTags(d);
+    // 更新 URL hash，便于分享/刷新定位
+    if (history.replaceState) history.replaceState(null, '', '#' + d);
+  }
+
+  // 初始：优先读 hash，否则最新一天
+  var initial = (location.hash && location.hash.slice(1)) || DATES[0];
+  if (DATES.indexOf(initial) === -1) initial = DATES[0];
+  select(initial);
+</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日时政 2026-12-25</title>
+<style>
+  :root {
+    --green: #1b5e20;
+    --green-2: #2e7d32;
+    --green-bg: #e8f5e9;
+    --brown: #795548;
+    --brown-2: #8d6e63;
+    --red: #c62828;
+    --ink: #2b2b2b;
+    --sub: #8a8a8a;
+    --line: #e6e1d6;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #ece9e0;
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 0 48px; }
+
+  /* ===== 顶部 ===== */
+  header {
+    background: linear-gradient(150deg, #245d27 0%, #1b5e20 55%, #14431a 100%);
+    color: #fff;
+    padding: 26px 20px 22px;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block; font-size: 12px; letter-spacing: 2px;
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+    padding: 2px 12px; border-radius: 999px; margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: "STKaiti", "KaiTi", "华文楷体", "楷体", serif;
+    font-size: 40px; font-weight: 700; letter-spacing: 6px;
+    text-shadow: 0 2px 6px rgba(0,0,0,.25);
+  }
+  header .date {
+    margin-top: 8px; font-size: 15px; opacity: .92;
+    font-family: "STKaiti", "KaiTi", "楷体", serif; letter-spacing: 2px;
+  }
+
+  /* ===== 来源条 ===== */
+  .srcbar {
+    background: var(--card); border-bottom: 1px solid var(--line);
+    padding: 9px 16px; font-size: 12px; color: var(--sub); text-align: center;
+  }
+  .srcbar b { color: #555; }
+  .srcbar .miss { color: #b45309; }
+
+  /* ===== 栏目标题 ===== */
+  .block-title {
+    display: flex; align-items: center; gap: 9px;
+    padding: 15px 20px 10px; font-size: 19px; font-weight: 700;
+  }
+  .block-title .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .block-title.green { color: var(--green-2); }
+  .block-title.green .dot { background: var(--green-2); box-shadow: 0 0 0 4px var(--green-bg); }
+  .block-title .rule { flex: 1; height: 1px; background: var(--line); }
+
+  /* ===== 新闻条目 ===== */
+  .news { margin: 0 12px 14px; }
+  .news-card {
+    background: var(--card); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06); margin-bottom: 14px;
+  }
+  .news-head {
+    background: linear-gradient(90deg, var(--brown) 0%, var(--brown-2) 100%);
+    color: #fff; padding: 10px 14px; font-size: 15px; font-weight: 600; line-height: 1.5;
+  }
+  .news-head .no { color: #ffe0b2; font-weight: 700; margin-right: 4px; }
+  .news-body {
+    padding: 12px 14px 6px; font-size: 14.5px; color: #333; text-align: justify;
+  }
+  .news-src {
+    padding: 2px 14px 10px; font-size: 11.5px; color: #999; text-align: right;
+  }
+  .news-src::before { content: "—— "; }
+
+  /* 关键词红色高亮 */
+  .hl { color: var(--red); font-weight: 700; }
+
+  /* ===== 考点区（跟在新闻后） ===== */
+  .exam {
+    margin: 0 14px 12px; padding: 10px 12px;
+    background: #fdf6ec; border-left: 3px solid var(--red);
+    border-radius: 8px; font-size: 13px;
+  }
+  .exam .mod {
+    display: inline-block; font-size: 11.5px; font-weight: 700; color: #fff;
+    background: var(--red); padding: 1px 9px; border-radius: 999px; margin-bottom: 6px;
+  }
+  .exam .angle { color: #5d4037; margin-bottom: 5px; }
+  .exam .angle b { color: var(--red); }
+  .exam .kp { color: #333; }
+  .exam .kp .lbl { font-weight: 700; color: var(--red); margin-right: 2px; }
+  .exam .kp ul { margin: 4px 0 0 0; padding-left: 18px; }
+  .exam .kp li { margin-bottom: 2px; }
+
+  footer { text-align: center; font-size: 12px; color: #aaa; margin-top: 22px; }
+
+  @media print {
+    body { background: #fff; }
+    .news-card, .exam { break-inside: avoid; }
+    header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">公务员 · 事业编 备考打卡</div>
+    <h1>每日时政</h1>
+    <div class="date">2026年12月25日　星期五</div>
+  </header>
+
+  <div class="srcbar">
+    本期来源：<b>新华社、人民日报、央视新闻联播、中国政府网</b><span class="miss">　<span class="miss">（缺失：学习强国要闻（无公开抓取入口，用前四家权威媒体兜底））</span></span>
+  </div>
+
+  <div class="block-title green">
+    <span class="dot"></span>今日时政要闻<span class="rule"></span>
+  </div>
+
+  
+  <div class="news-card">
+    <div class="news-head"><span class="no">1.</span>中办国办印发《关于做好2027年元旦春节期间有关工作的通知》</div>
+    <div class="news-body">近日，中共中央办公厅、国务院办公厅印发通知，从困难群众救助帮扶、节日市场供应、文化生活、春运、安全生产、矛盾纠纷排查化解、节俭文明过节等方面，部署做好<span class="hl">2027年</span>元旦春节期间有关工作。</div>
+    <div class="news-src">新华社 / 中国政府网</div>
+    <div class="exam"><span class="mod">常识判断 / 申论</span><div class="angle">直接考「通知发文机关」「涉及领域」，间接考民生保障、基层治理对策（可作申论论据）</div><div class="kp"><span class="lbl">记忆要点</span><ul><li>发文机关：中共中央办公厅、国务院办公厅</li><li>保障群众温暖过冬、按时足额发放养老金和失业保险金</li><li>春运落实免收小型客车通行费政策</li><li>坚持和发展新时代<span class="hl">“枫桥经验”</span></li><li>倡导节俭文明过节、落实中央八项规定精神</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="https://politics.people.com.cn/n1/2026/1225/c1001-40857468.html" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">2.</span>中央纪委国家监委公开通报六起违反中央八项规定精神典型问题</div>
+    <div class="news-body">元旦、春节将至，中央纪委国家监委对<span class="hl">6起</span>违反中央八项规定精神典型问题进行公开通报，涉及违规收受礼品礼金、违规出入私人会所、搞<span class="hl">“政绩工程”</span>等问题。</div>
+    <div class="news-src">新华社 / 中央纪委国家监委网站</div>
+    <div class="exam"><span class="mod">常识判断 / 面试</span><div class="angle">直接考「中央八项规定精神」内涵，间接考作风建设、全面从严治党态度表达</div><div class="kp"><span class="lbl">记忆要点</span><ul><li>中央八项规定精神持续纠治<span class="hl">“四风”</span></li><li>通报<span class="hl">6起</span>典型问题</li><li>紧盯元旦、春节节点</li><li>涉及违规收受礼品礼金、违规出入私人会所等</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="http://mrdx.cn/content/20261225/IssueIndex.htm" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">3.</span>习近平：强化重农意识、厚植爱农情怀、提高强农本领（人民日报头版）</div>
+    <div class="news-body">人民日报头版刊文<span class="hl">《延安苹果的答卷 红旗渠畔的回响》</span>，回顾习近平总书记考察陕西延安、河南安阳，对做好<span class="hl">“三农”</span>工作作出重要指示，强调全面推进乡村振兴、农业农村现代化。</div>
+    <div class="news-src">人民日报</div>
+    <div class="exam"><span class="mod">常识判断 / 申论</span><div class="angle">直接考「千万工程」「红旗渠精神」等关键词，间接考乡村振兴、农业农村现代化论述</div><div class="kp"><span class="lbl">记忆要点</span><ul><li><span class="hl">“强化重农意识、厚植爱农情怀、提高强农本领”</span></li><li><span class="hl">“千万工程”</span>经验</li><li>红旗渠精神同延安精神一脉相承</li><li>压实五级书记抓乡村振兴责任</li><li>学习运用<span class="hl">“千万工程”</span>经验建设宜居宜业和美乡村</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="https://politics.people.com.cn/n1/2026/1225/c1001-40857467.html" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">4.</span>中央企业资产总额首次突破百万亿元</div>
+    <div class="news-body">在<span class="hl">12月</span><span class="hl">23日</span>至<span class="hl">24日</span>举行的中央企业负责人会议上，国务院国资委主任程福波介绍，今年1至<span class="hl">11月</span>中央企业实现增加值<span class="hl">9.9万</span>亿元、利润总额<span class="hl">2.4万</span>亿元，中央企业资产总额首次突破百万亿元。</div>
+    <div class="news-src">新华社</div>
+    <div class="exam"><span class="mod">常识判断</span><div class="angle">直接考「百万亿元」里程碑及增加值、利润总额数值，属经济常识高频考点</div><div class="kp"><span class="lbl">记忆要点</span><ul><li>中央企业资产总额首次突破百万亿元</li><li>1至<span class="hl">11月</span>增加值<span class="hl">9.9万</span>亿元</li><li>利润总额<span class="hl">2.4万</span>亿元</li><li>会议：中央企业负责人会议</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="http://mrdx.cn/content/20261225/Page08BC.htm" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">5.</span>七部门印发《关于深入贯彻民营经济促进法实施“法治护航民营经济”行动若干重点举措的通知》</div>
+    <div class="news-body">国家发展改革委等七部门联合印发通知，围绕保障公平竞争、规范涉企执法、依法保护合法权益、完善投融资支持、优化涉企服务等方面提出<span class="hl">30项</span>务实举措。</div>
+    <div class="news-src">新华社 / 人民日报</div>
+    <div class="exam"><span class="mod">常识判断 / 申论</span><div class="angle">直接考「民营经济促进法」「七部门、<span class="hl">30项</span>举措」，间接考优化营商环境、公平竞争对策</div><div class="kp"><span class="lbl">记忆要点</span><ul><li>依据：民营经济促进法</li><li>七部门联合印发</li><li><span class="hl">30项</span>针对性务实举措</li><li>七个方面：公平竞争、涉企执法、权益保护、投融资等</li><li>严格落实<span class="hl">《公平竞争审查条例实施办法》</span></li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="https://news.qq.com/rain/a/20261225A049VP00" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">6.</span>八部门印发方案 完善民营企业参与国家重大项目建设长效机制</div>
+    <div class="news-body">国家发展改革委等八部门联合印发<span class="hl">《关于完善民营企业参与国家重大项目建设长效机制的实施方案》</span>，明确参与重点、健全参与机制，扩大基础设施领域重大项目参与范围。</div>
+    <div class="news-src">中国政府网 / 光明日报</div>
+    <div class="exam"><span class="mod">常识判断 / 申论</span><div class="angle">直接考「八部门」「两个毫不动摇」表述，间接考激发民间投资活力对策</div><div class="kp"><span class="lbl">记忆要点</span><ul><li>八部门联合印发</li><li>坚持<span class="hl">“两个毫不动摇”</span></li><li>平等对待、公平竞争、同等保护、共同发展</li><li>扩大基础设施领域重大项目参与范围</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="https://news.gmw.cn/2026-12/25/content_39173742.htm" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">7.</span>我国明年将组织实施嫦娥七号、揽月一号等八次飞行任务</div>
+    <div class="news-body">中国载人航天工程办公室公布<span class="hl">2027年</span>度飞行任务，将实施神舟二十五号、神舟二十六号、天舟十一号、梦舟一号、轻舟一号、长征十号验证飞行、嫦娥七号、揽月一号等八次任务，并启动任务标识征集。</div>
+    <div class="news-src">新华社 / 央视新闻</div>
+    <div class="exam"><span class="mod">常识判断</span><div class="angle">直接考航天任务名称与数量（八次），科技常识高频考点</div><div class="kp"><span class="lbl">记忆要点</span><ul><li><span class="hl">2027年</span>度共<span class="hl">8次</span>飞行任务</li><li>载人：神舟二十五号、神舟二十六号</li><li>货运：天舟十一号</li><li>探测：嫦娥七号、揽月一号</li><li>验证飞行试验：长征十号</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="https://ysxw.cctv.cn/article.html?item_id=13523154008856009761" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">8.</span>2026年版医保药品目录总数达3331种，新增107种药品</div>
+    <div class="news-body">国新办吹风会介绍，<span class="hl">2026年</span>版医保药品目录总数达<span class="hl">3331种</span>，新增<span class="hl">107种</span>药品（其中51个一类创新药），新版目录将于<span class="hl">2027年</span><span class="hl">1月</span><span class="hl">1日</span>实施。</div>
+    <div class="news-src">新华社 / 央视新闻</div>
+    <div class="exam"><span class="mod">常识判断</span><div class="angle">直接考「<span class="hl">3331种</span>、新增<span class="hl">107种</span>、<span class="hl">2027年</span><span class="hl">1月</span><span class="hl">1日</span>实施」等数字，民生常识考点</div><div class="kp"><span class="lbl">记忆要点</span><ul><li>目录总数<span class="hl">3331种</span></li><li>新增<span class="hl">107种</span>药品</li><li>其中51个一类创新药</li><li><span class="hl">2027年</span><span class="hl">1月</span><span class="hl">1日</span>正式实施</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="https://ysxw.cctv.cn/article.html?item_id=13523154008856009761" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">9.</span>2026年育儿补贴已发放超2900万人，明年1月4日开放新年度申领</div>
+    <div class="news-body">全国31个省区市和新疆生产建设兵团发放<span class="hl">2026年</span>育儿补贴超<span class="hl">2900万</span>人，<span class="hl">2026年</span>申请<span class="hl">12月</span><span class="hl">31日</span>24时截止，新一年度申请于<span class="hl">2027年</span><span class="hl">1月</span><span class="hl">4日</span>6时开放。</div>
+    <div class="news-src">新华社 / 央视新闻</div>
+    <div class="exam"><span class="mod">常识判断 / 申论</span><div class="angle">直接考育儿补贴规模与时间节点，间接考生育支持政策、人口发展战略</div><div class="kp"><span class="lbl">记忆要点</span><ul><li><span class="hl">2026年</span>育儿补贴发放超<span class="hl">2900万</span>人</li><li>覆盖31个省区市和新疆生产建设兵团</li><li><span class="hl">2026年</span>申请截止：<span class="hl">12月</span><span class="hl">31日</span>24时</li><li><span class="hl">2027年</span>新申请开放：<span class="hl">1月</span><span class="hl">4日</span>6时</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="https://so.html5.qq.com/page/real/search_news?docid=70000021_7216b2d9fb716052" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">10.</span>2026年我国收购粮食4亿吨，粮食保供稳价有底气</div>
+    <div class="news-body">国家粮食和物资储备局披露，<span class="hl">2026年</span>我国收购粮食<span class="hl">4亿</span>吨，统筹市场化收购和政策性收储，当前正值秋粮收购高峰。</div>
+    <div class="news-src">新华社</div>
+    <div class="exam"><span class="mod">常识判断 / 申论</span><div class="angle">直接考「<span class="hl">4亿</span>吨」收购数据，间接考粮食安全、保供稳价战略</div><div class="kp"><span class="lbl">记忆要点</span><ul><li><span class="hl">2026年</span>收购粮食<span class="hl">4亿</span>吨</li><li>国家粮食和物资储备局</li><li>统筹市场化收购和政策性收储</li><li>正值秋粮收购高峰</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="http://mrdx.cn/content/20261225/Page08BC.htm" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">11.</span>中美就吉隆坡经贸磋商联合安排延期达成共识</div>
+    <div class="news-body">商务部发布，中美双方经贸团队达成共识，同意延长<span class="hl">《中美吉隆坡经贸磋商联合安排》</span>相关安排，由<span class="hl">2027年</span><span class="hl">1月</span><span class="hl">10日</span>延长至<span class="hl">2027年</span><span class="hl">7月</span><span class="hl">10日</span>。</div>
+    <div class="news-src">新华社 / 商务部</div>
+    <div class="exam"><span class="mod">常识判断</span><div class="angle">直接考延期时间节点与安排名称，时政外交常识考点</div><div class="kp"><span class="lbl">记忆要点</span><ul><li><span class="hl">《中美吉隆坡经贸磋商联合安排》</span></li><li>由<span class="hl">2027年</span><span class="hl">1月</span><span class="hl">10日</span>延长至<span class="hl">2027年</span><span class="hl">7月</span><span class="hl">10日</span></li><li>在两国元首会晤共识引领下达成</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="http://mrdx.cn/content/20261225/Page08BC.htm" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">12.</span>外交部：对日本自卫队官员持刀侵闯中国使馆案判决强烈不满</div>
+    <div class="news-body">日本东京地方法院判处持刀侵闯中国驻日大使馆的日本自卫队官员村田晃大18个月监禁、缓刑<span class="hl">4年</span>。外交部发言人表示强烈不满，已向日方提出严正交涉。</div>
+    <div class="news-src">新华社 / 央视新闻</div>
+    <div class="exam"><span class="mod">常识判断 / 面试</span><div class="angle">直接考涉我外交立场表述，间接考维护国家主权与外交人员安全的态度</div><div class="kp"><span class="lbl">记忆要点</span><ul><li>凶手：日本自卫队官员村田晃大</li><li>判决：18个月监禁、缓刑<span class="hl">4年</span></li><li>中方强烈不满、提出严正交涉</li><li>严重违反<span class="hl">《维也纳外交关系公约》</span></li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="https://www.bjnews.com.cn/detail/1798154008129263.html" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">13.</span>民政部、财政部完成困难群众一次性生活补助发放</div>
+    <div class="news-body">民政部、财政部启动向特困人员、孤儿等困难群众发放一次性生活补助，资金全部由中央和省级财政承担，其中中央财政承担<span class="hl">95%</span>，目前发放已有序完成。</div>
+    <div class="news-src">新华社 / 中国政府网</div>
+    <div class="exam"><span class="mod">常识判断 / 申论</span><div class="angle">直接考资金承担比例（中央<span class="hl">95%</span>），间接考社会救助、兜底保障政策</div><div class="kp"><span class="lbl">记忆要点</span><ul><li>对象：特困人员、孤儿等困难群众</li><li>资金全部由中央和省级财政承担</li><li>中央财政承担<span class="hl">95%</span></li><li>发放已有序完成</li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="http://mrdx.cn/content/20261225/Page08BC.htm" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+  <div class="news-card">
+    <div class="news-head"><span class="no">14.</span>国内成品油价格下调：汽、柴油每吨分别降275元、270元</div>
+    <div class="news-body">根据国际市场油价变化情况，自<span class="hl">12月</span><span class="hl">24日</span>24时起，国内汽、柴油（标准品）价格每吨分别下调<span class="hl">275元</span>、<span class="hl">270元</span>，折合92号汽油每升降<span class="hl">0.22元</span>。</div>
+    <div class="news-src">新华社 / 国家发改委</div>
+    <div class="exam"><span class="mod">常识判断</span><div class="angle">直接考成品油价格调整机制与数值，经济生活常识考点</div><div class="kp"><span class="lbl">记忆要点</span><ul><li>汽油每吨下调<span class="hl">275元</span></li><li>柴油每吨下调<span class="hl">270元</span></li><li>自<span class="hl">12月</span><span class="hl">24日</span>24时起执行</li><li>92号汽油每升降<span class="hl">0.22元</span></li></ul></div></div>
+    <div style="padding:0 14px 8px;"><a class="src-link" href="https://news.qq.com/rain/a/20261225A04DMW00" target="_blank" rel="noopener" style="font-size:11px;color:#8a8a8a;">原文</a></div>
+  </div>
+
+  <footer>内容以官方原文为准 · 仅供备考学习使用</footer>
+</div>
+</body>
+</html>
