@@ -14,6 +14,7 @@
 """
 import os
 import re
+import json
 import sys
 import argparse
 import subprocess
@@ -74,10 +75,10 @@ def main():
         sys.exit(1)
     with open(idx_path, "r", encoding="utf-8") as f:
         idx = f.read()
-    dates_js = "var DATES = " + str(dates).replace("'", '"') + ";"
-    idx_new = re.sub(r"var DATES = \[[^\]]*\];", dates_js, idx, count=1)
-    if idx_new == idx:
-        print("[warn] 未匹配到 DATES 定义，尝试追加")
+    dates_js = "var DATES = " + json.dumps(dates) + ";"
+    idx_new, n = re.subn(r"var DATES = \[[^\]]*\];", dates_js, idx, count=1)
+    if n == 0:
+        print("[warn] 未匹配到 DATES 定义，跳过更新（请检查 index.html）")
     with open(idx_path, "w", encoding="utf-8") as f:
         f.write(idx_new)
     print("[ok] 已更新 index.html 日期列表")
